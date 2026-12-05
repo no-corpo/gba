@@ -1,0 +1,33 @@
+[package]
+name = "gba"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+env_logger = "0.11.11"
+log = { version="0.4.34", features = ["max_level_debug", "release_max_level_warn"] }
+log-panics = "2.1.0"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+
+unwrap_used = "warn"
+expect_used = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+print_stdout = "warn"
+
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+unreadable_literal = "allow"
